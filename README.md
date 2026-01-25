@@ -27,9 +27,17 @@ web viewers and include navigation to and from the “About” page and the main
 
 File name:
 
-Line number:
+about.html, AboutPageController.java, mainscreen.html
+
+Line number: 
+
+1-20 (about.html); 1-14 (AboutPageController.java); 20 (mainscreen.html)
 
 Change:
+
+Created about.html and AboutPageController.java files for rendering the About page. Added "About Us"
+button to mainscreen.html to link to About page.
+
 
 ## Part E
 Prompt:  
