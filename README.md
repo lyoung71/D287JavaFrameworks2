@@ -48,9 +48,16 @@ database.
 
 File name:
 
+com.example.demo.bootstrap.BootStrapData
+
 Line number:
 
+42-82; 88-102
+
 Change:
+
+Added conditional logic to populate productRepository and outsourcedPartRepository with sample
+inventories if repositories are empty.
 
 ## Part F
 Prompt: 
