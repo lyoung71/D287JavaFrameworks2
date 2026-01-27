@@ -1,66 +1,49 @@
 # D287 – JAVA FRAMEWORKS
 
 ## Part C 
-Prompt: 
+### Prompt: 
 
 Customize the HTML user interface for your customer’s application. 
 The user interface should include the shop name, the product names, and the names of the parts.
 
-File name: 
+### File name (Line number) - Change: 
 
-mainscreen.html
-
-Line number: 
-
-14, 19
-
-Change: 
-
-changed name of shop to "The Video Game Store." Also changed title tag to make the new store name
+template.mainscreen.html (14, 19) - Changed name of shop to "The Video Game Store." Also changed title tag to make the new store name
 appear in the tab.
 
+
 ## Part D
-Prompt: 
+### Prompt: 
 
 Add an “About” page to the application to describe your chosen customer’s company to 
 web viewers and include navigation to and from the “About” page and the main screen.
 
-File name:
+### File name (Line number) - Change:
+template.about.html (1-20) - created about.html to render about page.
 
-about.html, AboutPageController.java, mainscreen.html
+controllers.AboutPageController.java (1-14) - created controller to handle
+mapping to about page.
 
-Line number: 
-
-1-20 (about.html); 1-14 (AboutPageController.java); 20 (mainscreen.html)
-
-Change:
-
-Created about.html and AboutPageController.java files for rendering the About page. Added "About Us"
-button to mainscreen.html to link to About page.
+templates.mainscreen.html (20) - added button to link to about page.
 
 
 ## Part E
-Prompt:  
+### Prompt:  
 
 Add a sample inventory appropriate for your chosen store to the application. You should have 
 five parts and five products in your sample inventory and should not overwrite existing data in the 
 database.
 
-File name:
+### File name (Line number) - Change:
 
-com.example.demo.bootstrap.BootStrapData
+com.example.demo.bootstrap.BootStrapData (42-82; 88-102) - Added conditional logic to populate 
+productRepository and outsourcedPartRepository with sample inventories if repositories are empty.
 
-Line number:
 
-42-82; 88-102
 
-Change:
-
-Added conditional logic to populate productRepository and outsourcedPartRepository with sample
-inventories if repositories are empty.
 
 ## Part F
-Prompt: 
+### Prompt: 
 
 Add a “Buy Now” button to your product list. 
 Your “Buy Now” button must meet each of the following parameters:
@@ -72,14 +55,27 @@ Your “Buy Now” button must meet each of the following parameters:
 
 •  Display a message that indicates the success or failure of a purchase.
 
-File name:
+### File name (Line number) - Change:
 
-Line number:
+controllers.AddProductController (131-144) - added conditional mapping logic to AddProductController
+to redirect to either failurebuyproduct.html or confirmationbuyproduct.html depending on product inventory.
 
-Change:
+service.ProductService (19) - added decrementInventory function declaration.
+
+service.ProductServiceImpl (70-84) - added decrementInventory function definition.
+
+templates.about.html (4) - removed logic to prevent automatic refreshing to mainscreen.html.
+
+templates.confirmationbuyproduct.html (1-13) - created page to redirect to upon successful
+purchase of product.
+
+templates.failurebuyproduct.html (1-13) - created page to redirect to upon failure to buy 
+product.
+
+templates.mainscreen.html (86) - created button to enable the purchase of products.
 
 ## Part G
-Prompt: 
+### Prompt: 
 
 Modify the parts to track maximum and minimum inventory by doing the following:
 
@@ -94,14 +90,11 @@ Modify the parts to track maximum and minimum inventory by doing the following:
 
 •  Modify the code to enforce that the inventory is between or at the minimum and maximum value.
 
-File name:
+### File name (Line number) - Change:
 
-Line number:
-
-Change:
 
 ## Part H
-Prompt: 
+### Prompt: 
 
 Add validation for between or at the maximum and minimum fields. 
     The validation must include the following:
@@ -115,31 +108,19 @@ Add validation for between or at the maximum and minimum fields.
 •  Display error messages when adding and updating parts if the inventory is
     greater than the maximum.
 
-File name:
-
-Line number:
-
-Change:
+### File name (Line number) - Change:
 
 ## Part I
-Prompt: 
+### Prompt: 
 
 Add at least two unit tests for the maximum and minimum fields to the 
     PartTest class in the test package.
 
-File name:
-
-Line number:
-
-Change:
+### File name (Line number) - Change:
 
 ## Part J
-Prompt: 
+### Prompt: 
 
 Remove the class files for any unused validators in order to clean your code.
 
-File name:
-
-Line number:
-
-Change: 
+### File name (Line number) - Change: 

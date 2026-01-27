@@ -16,6 +16,7 @@ public interface ProductService {
     public Product findById(int theId);
     public void save (Product theProduct);
     public void deleteById(int theId);
+    public void decrementInventory(Long theId);
     public List<Product> listAll(String keyword);
 
 }

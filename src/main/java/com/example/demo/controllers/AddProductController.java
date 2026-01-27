@@ -13,6 +13,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import javax.transaction.Transactional;
 import javax.validation.Valid;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,6 +25,7 @@ import java.util.List;
  *
  */
 @Controller
+@Transactional
 public class AddProductController {
     @Autowired
     private ApplicationContext context;
@@ -125,6 +127,20 @@ public class AddProductController {
         productService.deleteById(theId);
 
         return "confirmationdeleteproduct";
+    }
+
+    @GetMapping("/purchaseProduct")
+    public String purchaseProduct(@RequestParam("productID") Long theId) {
+        ProductService productService = context.getBean(ProductServiceImpl.class);
+        int intId = theId.intValue();
+        if (productService.findById(intId) != null) {
+            Product currentProduct = productService.findById(intId);
+            if (currentProduct.getInv() < 1) {
+                return "failurebuyproduct";
+            }
+        }
+        productService.decrementInventory(theId);
+        return "confirmationbuyproduct";
     }
 
     public AddProductController(PartService partService) {
