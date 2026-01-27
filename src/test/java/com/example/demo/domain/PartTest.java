@@ -112,7 +112,7 @@ class PartTest {
 
     @Test
     void getMaxInv() {
-        int maxInv = 0;
+        int maxInv = 20;
         partIn.setMaxInv(maxInv);
         assertEquals(maxInv, partIn.getMaxInv());
         partOut.setMaxInv(maxInv);
