@@ -111,12 +111,12 @@ public class BootStrapData implements CommandLineRunner {
         if (productListLength == 0) {
             Product xboxController = new Product("Xbox Controller", 64.99, 15);
             Product playstationController = new Product("PlayStation 5 Controller", 74.99, 15);
-            Product switch2 = new Product("Nintendo Switch 2", 449.99, 15);
-            Product xbox = new Product("Xbox Series X", 599.99, 15);
-            Product playstation = new Product("PlayStation 5 Pro", 749.99, 15);
-            productRepository.save(xbox);
-            productRepository.save(playstation);
-            productRepository.save(switch2);
+            Product switch2Controller= new Product("Nintendo Switch 2 Controller", 89.99, 15);
+            Product xboxEliteController = new Product("Xbox Elite Controller", 199.99, 15);
+            Product playstationProController  = new Product("PlayStation 5 Pro Controller", 199.99, 15);
+            productRepository.save(xboxEliteController);
+            productRepository.save(playstationProController);
+            productRepository.save(switch2Controller);
             productRepository.save(xboxController);
             productRepository.save(playstationController);
         }
