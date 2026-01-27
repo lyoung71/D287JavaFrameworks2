@@ -144,6 +144,8 @@ Add at least two unit tests for the maximum and minimum fields to the
     PartTest class in the test package.
 
 ### File name (Line number) - Change:
+test.java.com.example.demo.domain.PartTest (104-120) - Added getMinInv test and
+getMaxInv test.
 
 ## Part J
 ### Prompt: 
