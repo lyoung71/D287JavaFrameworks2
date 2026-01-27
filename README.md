@@ -153,3 +153,4 @@ getMaxInv test.
 Remove the class files for any unused validators in order to clean your code.
 
 ### File name (Line number) - Change: 
+validators.DeletePartValidator (whole file) - deleted validators.DeletePartValidator class file.
