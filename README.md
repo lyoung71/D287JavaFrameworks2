@@ -128,6 +128,15 @@ Add validation for between or at the maximum and minimum fields.
 
 ### File name (Line number) - Change:
 
+controllers.AddInhousePartController (42-48) - added conditional logic to throw error if
+inventory goes above the maximum inventory level or falls below the minimum inventory level.
+
+controllers.AddOutsourcedPartController (42-48) - added conditional logic to throw error if
+inventory goes above the maximum inventory level or falls below the minimum inventory level.
+
+validators.EnufPartsValidator (37) - added conditional logic to throw error if adding additional
+product would cause part inventory to fall below minimum. 
+
 ## Part I
 ### Prompt: 
 
