@@ -91,6 +91,24 @@ Modify the parts to track maximum and minimum inventory by doing the following:
 •  Modify the code to enforce that the inventory is between or at the minimum and maximum value.
 
 ### File name (Line number) - Change:
+bootstrap.BootStrapData.java (41-51; 60-61; 70-71; 80-81; 90-91; 100-101) - 
+Added logic to set the minimum and maximum inventories for parts that were already in the database.
+Added minimum and maximum inventories to sample inventory parts.
+
+controllers.AddInhousePartController (42-44) - Added conditional to validate that inventory is within the min and max range.
+
+controllers.AddOutsourcedPartController (43-45) - Added conditional to validate that inventory is within the min and max range.
+
+domain.Part (31-32; 54-62; 95-102) - Added minInv and maxInv fields to Part class with default values.
+Created new contstructor for Part that includes minInv and maxInv parameters. 
+Added getter and setter functions for both minInv and maxInv.
+
+templates.InhousePartForm.html (25-26) - Added text inputs for minInv and maxInv to form.
+
+templates.OutsourcedPartForm.html (25-26) - Added text inputs for minInv and maxInv to form.
+
+application.properties (6) - changed persistent storage file name.
+
 
 
 ## Part H

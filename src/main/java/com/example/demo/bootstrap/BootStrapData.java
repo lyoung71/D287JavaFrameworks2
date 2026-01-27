@@ -38,6 +38,17 @@ public class BootStrapData implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
+        for (Part p : partRepository.findAll()) {
+            boolean changed = false;
+
+            if (p.getMinInv() == null) { p.setMinInv(0); changed = true; }
+            if (p.getMaxInv() == null) { p.setMaxInv(20); changed = true; }
+
+            if (p.getInv() < p.getMinInv()) {p.setInv(p.getMinInv()); changed = true;}
+            if (p.getInv() > p.getMaxInv()) {p.setInv(p.getMaxInv()); changed = true;}
+
+            if (changed) partRepository.save(p);
+        }
 
         if ((outsourcedPartRepository.count() == 0 ) && (partRepository.count() == 0)) {
             OutsourcedPart xboxThumbstick = new OutsourcedPart();
@@ -46,6 +57,8 @@ public class BootStrapData implements CommandLineRunner {
             xboxThumbstick.setInv(5);
             xboxThumbstick.setPrice(20.0);
             xboxThumbstick.setId(100L);
+            xboxThumbstick.setMinInv(0);
+            xboxThumbstick.setMaxInv(20);
             outsourcedPartRepository.save(xboxThumbstick);
 
             OutsourcedPart playstationThumbstick = new OutsourcedPart();
@@ -54,6 +67,8 @@ public class BootStrapData implements CommandLineRunner {
             playstationThumbstick.setInv(5);
             playstationThumbstick.setPrice(20.0);
             playstationThumbstick.setId(101L);
+            playstationThumbstick.setMinInv(0);
+            playstationThumbstick.setMaxInv(20);
             outsourcedPartRepository.save(playstationThumbstick);
 
             OutsourcedPart switchThumbstick = new OutsourcedPart();
@@ -62,6 +77,8 @@ public class BootStrapData implements CommandLineRunner {
             switchThumbstick.setInv(5);
             switchThumbstick.setPrice(20.0);
             switchThumbstick.setId(102L);
+            switchThumbstick.setMinInv(0);
+            switchThumbstick.setMaxInv(20);
             outsourcedPartRepository.save(switchThumbstick);
 
             OutsourcedPart xboxLeftTrigger= new OutsourcedPart();
@@ -70,6 +87,8 @@ public class BootStrapData implements CommandLineRunner {
             xboxLeftTrigger.setInv(5);
             xboxLeftTrigger.setPrice(20.0);
             xboxLeftTrigger.setId(103L);
+            xboxLeftTrigger.setMinInv(0);
+            xboxLeftTrigger.setMaxInv(20);
             outsourcedPartRepository.save(xboxLeftTrigger);
 
             OutsourcedPart xboxRightTrigger= new OutsourcedPart();
@@ -78,6 +97,8 @@ public class BootStrapData implements CommandLineRunner {
             xboxRightTrigger.setInv(5);
             xboxRightTrigger.setPrice(20.0);
             xboxRightTrigger.setId(104L);
+            xboxRightTrigger.setMinInv(0);
+            xboxRightTrigger.setMaxInv(20);
             outsourcedPartRepository.save(xboxRightTrigger);
     }
         List<OutsourcedPart> outsourcedParts=(List<OutsourcedPart>) outsourcedPartRepository.findAll();
